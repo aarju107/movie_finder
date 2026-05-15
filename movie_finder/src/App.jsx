@@ -4,8 +4,6 @@ import Search from "./components/Search";
 import Spinner from "./components/Spinner";
 import MovieCard from "./components/MovieCard";
 
-import { getTrendingMovies } from "./appwrite";
-
 const API_BASE_URL = "https://api.themoviedb.org/3";
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
@@ -23,7 +21,6 @@ const App = () => {
   const [searchTerm, setSearchTerm] = useState("");
 
   const [movies, setMovies] = useState([]);
-  const [TrendingMovies, setTrendingMovies] = useState([]);
 
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -72,23 +69,6 @@ const App = () => {
 
   }, []);
 
-  // Load Trending Movies
-  const loadTrendingMovies = async () => {
-
-    try {
-
-      const movies = await getTrendingMovies();
-
-      setTrendingMovies(movies);
-
-    } catch (error) {
-
-      console.error(`Error fetching trending movies: ${error}`);
-
-    }
-
-  };
-
   // Debounced search effect
   useEffect(() => {
 
@@ -101,13 +81,6 @@ const App = () => {
     return () => clearTimeout(timer);
 
   }, [searchTerm, fetchMovies]);
-
-  // Load Trending Movies
-  useEffect(() => {
-
-    loadTrendingMovies();
-
-  }, []);
 
   return (
     <main className="min-h-screen bg-black text-white">
@@ -140,45 +113,6 @@ const App = () => {
           </div>
 
         </header>
-
-        {/* Trending Movies */}
-
-        {TrendingMovies.length > 0 && (
-
-          <section className="trending mt-16">
-
-            <h2 className="text-3xl font-bold mb-6">
-              Trending Movies
-            </h2>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-5">
-
-              {TrendingMovies.map((movie, index) => (
-
-                <div
-                  key={movie.$id || index}
-                  className="relative group"
-                >
-
-                  <img
-                    src={movie.poster_url || "/no-movie.png"}
-                    alt={movie.title}
-                    className="rounded-2xl w-full h-[280px] object-cover shadow-lg group-hover:scale-105 transition duration-300"
-                  />
-
-                  <div className="absolute top-2 left-2 bg-black/70 px-3 py-1 rounded-full text-sm font-semibold">
-                    #{index + 1}
-                  </div>
-
-                </div>
-
-              ))}
-
-            </div>
-
-          </section>
-
-        )}
 
         {/* All Movies */}
 
